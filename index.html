@@ -2,622 +2,708 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15120f">
-<meta name="description" content="NIGHT COFFEE — кофе, десерты и атмосфера уюта.">
-<title>NIGHT COFFEE — Кофейня</title>
-
-<style>
-:root {
-  --bg: #15120f;
-  --surface: #211a15;
-  --card: #2b231c;
-  --text: #f5eee5;
-  --muted: #c9bdb1;
-  --gold: #c99b6b;
-  --line: #45372c;
-  --container: 1180px;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-  overflow-x: hidden;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-a {
-  color: inherit;
-}
-
-.container {
-  width: min(100% - 48px, var(--container));
-  margin-inline: auto;
-}
-
-/* HEADER */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(21,18,15,.96);
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  backdrop-filter: blur(12px);
-}
-
-.header-inner {
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  white-space: nowrap;
-}
-
-.logo span {
-  color: var(--gold);
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-nav a {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 14px;
-  transition: color .25s;
-}
-
-nav a:hover {
-  color: var(--gold);
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 1px solid var(--line);
-  color: var(--text);
-  border-radius: 7px;
-  width: 44px;
-  height: 44px;
-  font-size: 24px;
-  cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 680px;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg,rgba(15,12,10,.94),rgba(15,12,10,.32)),
-    url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1800') center/cover no-repeat;
-}
-
-.hero-content {
-  max-width: 680px;
-  padding-block: 100px;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-weight: bold;
-}
-
-h1 {
-  font-size: clamp(42px, 6vw, 78px);
-  line-height: 1.08;
-  margin: 22px 0;
-  letter-spacing: -2px;
-}
-
-.hero p {
-  color: #d1c5b8;
-  font-size: clamp(15px, 2vw, 18px);
-  max-width: 500px;
-}
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 52px;
-  padding: 14px 30px;
-  margin-top: 30px;
-  background: var(--gold);
-  color: #17120e;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 13px;
-  letter-spacing: 1px;
-  transition: .25s;
-}
-
-.btn:hover {
-  background: #e2bb91;
-  transform: translateY(-2px);
-}
-
-/* SECTIONS */
-
-section {
-  padding-block: clamp(65px, 9vw, 110px);
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.section-title h2 {
-  font-size: clamp(29px, 4vw, 43px);
-  margin-top: 10px;
-}
-
-/* ABOUT */
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: clamp(30px, 6vw, 75px);
-}
-
-.about-image {
-  width: 100%;
-  height: 450px;
-  object-fit: cover;
-  border-radius: 4px;
-}
-
-.about-text h2 {
-  font-size: clamp(30px, 4vw, 42px);
-  line-height: 1.2;
-  margin-top: 15px;
-}
-
-.about-text p {
-  color: var(--muted);
-  margin-top: 20px;
-}
-
-/* MENU */
-
-.menu-section {
-  background: var(--surface);
-}
-
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.menu-card {
-  background: var(--card);
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  transition: transform .25s, border-color .25s;
-}
-
-.menu-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold);
-}
-
-.menu-card h3 {
-  font-size: 21px;
-  margin-bottom: 9px;
-}
-
-.menu-card p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.price {
-  color: var(--gold);
-  font-size: 21px;
-  font-weight: bold;
-  margin-top: 18px;
-}
-
-/* GALLERY */
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.gallery-grid img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 4px;
-  transition: transform .3s;
-}
-
-.gallery-grid img:hover {
-  transform: scale(1.02);
-}
-
-/* CONTACT */
-
-.contact-section {
-  background: var(--surface);
-  text-align: center;
-}
-
-.contact-section h2 {
-  font-size: clamp(30px, 4vw, 43px);
-  margin: 14px 0;
-}
-
-.contact-section p {
-  color: var(--muted);
-  margin: 8px 0;
-}
-
-/* FOOTER */
-
-footer {
-  padding: 30px 20px;
-  text-align: center;
-  color: #94877a;
-  font-size: 13px;
-}
-
-/* TABLETS */
-
-@media (max-width: 900px) {
-  .hero {
-    min-height: 580px;
-  }
-
-  .about-grid {
-    gap: 30px;
-  }
-
-  .about-image {
-    height: 360px;
-  }
-
-  .menu-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .gallery-grid img {
-    height: 230px;
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-  .container {
-    width: min(100% - 36px, var(--container));
-  }
-
-  .header-inner {
-    min-height: 68px;
-  }
-
-  .logo {
-    font-size: 19px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    right: 0;
-    background: #211a15;
-    padding: 20px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  nav.open {
-    display: flex;
-  }
-
-  nav a {
-    padding: 14px 5px;
-    border-bottom: 1px solid var(--line);
-    font-size: 15px;
-  }
-
-  .hero {
-    min-height: 590px;
-    background-position: 58% center;
-  }
-
-  .hero-content {
-    padding-block: 75px;
-  }
-
-  h1 {
-    font-size: clamp(40px, 11vw, 58px);
-    letter-spacing: -1.5px;
-  }
-
-  .hero p {
-    font-size: 15px;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-image {
-    height: 290px;
-  }
-
-  .menu-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .menu-card {
-    padding: 24px;
-  }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .gallery-grid img {
-    height: 175px;
-  }
-
-  .section-title {
-    margin-bottom: 32px;
-  }
-
-  .btn {
-    width: 100%;
-  }
-}
-
-/* SMALL PHONES */
-
-@media (max-width: 380px) {
-  .container {
-    width: calc(100% - 28px);
-  }
-
-  .logo {
-    font-size: 16px;
-    letter-spacing: 2px;
-  }
-
-  .hero {
-    min-height: 530px;
-  }
-
-  h1 {
-    font-size: 38px;
-  }
-
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-grid img {
-    height: 220px;
-  }
-}
-
-/* LARGE SCREENS */
-
-@media (min-width: 1500px) {
-  .hero {
-    min-height: 780px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="NIGHT COFFEE — концепция уютной кофейни. Авторский кофе, десерты и атмосфера для хорошего отдыха.">
+  <title>NIGHT COFFEE — Кофе. Атмосфера. Ты.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #17130f;
+      --panel: #211a14;
+      --cream: #f2e8d9;
+      --muted: #b7a99a;
+      --gold: #c69b69;
+      --line: rgba(242,232,217,.13);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { display: block; width: 100%; }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .topline {
+      height: 3px;
+      background: var(--gold);
+    }
+
+    header {
+      position: absolute;
+      top: 3px;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    nav {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      letter-spacing: 3px;
+      font-weight: 600;
+    }
+
+    .logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #e6d9c9;
+      font-size: 13px;
+      transition: color .25s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-button {
+      border: 1px solid var(--gold);
+      padding: 11px 20px;
+      color: var(--cream);
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: .25s;
+    }
+
+    .nav-button:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      color: var(--cream);
+      background: transparent;
+      padding: 9px 13px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 760px;
+      height: 100svh;
+      max-height: 900px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(17,13,10,.91) 0%, rgba(17,13,10,.68) 48%, rgba(17,13,10,.15) 100%),
+        linear-gradient(0deg, rgba(17,13,10,.55), transparent 50%),
+        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2000&q=85') center/cover;
+    }
+
+    .hero-content { padding-top: 85px; max-width: 700px; }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(54px, 8vw, 100px);
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero-description {
+      color: #d0c3b4;
+      max-width: 470px;
+      font-size: 16px;
+      margin-bottom: 36px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 27px;
+      background: var(--gold);
+      color: #21180f;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .button:hover {
+      background: #e0b98c;
+      transform: translateY(-3px);
+    }
+
+    .button-outline {
+      margin-left: 12px;
+      border: 1px solid rgba(255,255,255,.4);
+      color: var(--cream);
+      background: transparent;
+    }
+
+    .button-outline:hover {
+      background: var(--cream);
+      color: var(--bg);
+    }
+
+    .hero-note {
+      position: absolute;
+      right: 5%;
+      bottom: 45px;
+      color: rgba(255,255,255,.75);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    section { padding: 110px 0; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 55px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(38px, 5vw, 58px);
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .about-image {
+      height: 540px;
+      object-fit: cover;
+    }
+
+    .about-copy h2 {
+      font-size: clamp(38px, 5vw, 58px);
+      margin-bottom: 25px;
+    }
+
+    .about-copy h2 span { color: var(--gold); }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .about-label {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 11px;
+    }
+
+    .menu-section { background: #211a14; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .menu-card {
+      background: #17130f;
+      overflow: hidden;
+      transition: transform .3s;
+    }
+
+    .menu-card:hover { transform: translateY(-7px); }
+
+    .menu-card img {
+      height: 230px;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .menu-card:hover img { transform: scale(1.05); }
+
+    .menu-card-content { padding: 24px; }
+
+    .menu-card h3 {
+      font-size: 24px;
+      margin-bottom: 9px;
+    }
+
+    .menu-card p {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 42px;
+    }
+
+    .price {
+      display: block;
+      color: var(--gold);
+      margin-top: 19px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      grid-template-rows: 230px 230px;
+      gap: 15px;
+    }
+
+    .gallery-grid img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-grid img:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-grid img {
+      transition: filter .3s;
+    }
+
+    .gallery-grid img:hover { filter: brightness(.75); }
+
+    .quote-section {
+      text-align: center;
+      background:
+        linear-gradient(rgba(18,13,9,.78), rgba(18,13,9,.85)),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85') center/cover;
+      padding: 120px 20px;
+    }
+
+    .quote-section h2 {
+      font-size: clamp(36px, 5vw, 60px);
+      max-width: 800px;
+      margin: 0 auto 22px;
+    }
+
+    .quote-section p {
+      color: var(--gold);
+      letter-spacing: 3px;
+      font-size: 11px;
+    }
+
+    .contact-section { background: #211a14; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .contact-item {
+      padding: 35px 20px;
+      border: 1px solid var(--line);
+    }
+
+    .contact-item .symbol {
+      color: var(--gold);
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .contact-item h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .contact-item p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .demo-note {
+      margin-top: 35px;
+      text-align: center;
+      color: #9c8b78;
+      font-size: 12px;
+    }
+
+    footer {
+      padding: 35px 0;
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    footer .logo { font-size: 20px; }
+
+    footer p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 12px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s, transform .7s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 850px) {
+      .nav-links { gap: 18px; }
+      .about-grid { gap: 35px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 650px) {
+      nav { min-height: 72px; }
+      .logo { font-size: 21px; }
+
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: #211a14;
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-button { display: none; }
+
+      .hero {
+        min-height: 700px;
+        height: 90svh;
+        background-position: 58% center;
+      }
+
+      .hero-content { padding-top: 65px; }
+      h1 { font-size: clamp(49px, 14vw, 72px); }
+      .hero-description { font-size: 14px; }
+
+      .button {
+        padding: 14px 18px;
+        font-size: 10px;
+      }
+
+      .button-outline { margin-left: 5px; }
+      .hero-note { display: none; }
+
+      section { padding: 75px 0; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-image { height: 340px; }
+
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card img { height: 240px; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 170px 170px;
+      }
+
+      .gallery-grid img:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 15px; }
+      .contact-item { padding: 25px 15px; }
+
+      .quote-section { padding: 85px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="topline"></div>
 
-<header>
-  <div class="container header-inner">
-    <a class="logo" href="#home" style="text-decoration:none">
-      NIGHT <span>COFFEE</span>
-    </a>
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">NIGHT <span>COFFEE</span></a>
 
-    <button class="menu-toggle"
-      aria-label="Открыть меню"
-      aria-expanded="false"
-      aria-controls="navigation">☰</button>
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Открыть меню" aria-expanded="false">☰</button>
 
-    <nav id="navigation">
-      <a href="#about">О нас</a>
-      <a href="#menu">Меню</a>
-      <a href="#gallery">Галерея</a>
-      <a href="#contact">Контакты</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+
+      <a href="#menu" class="nav-button">НАШЕ МЕНЮ</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main>
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Coffee • Atmosphere • Moments</div>
+          <h1>Твой момент.<br><span>Твой кофе.</span></h1>
+          <p class="hero-description">
+            Место, где аромат свежего кофе встречается
+            с уютом, спокойствием и особенной атмосферой.
+          </p>
+          <a href="#menu" class="button">ОТКРЫТЬ МЕНЮ</a>
+          <a href="#about" class="button button-outline">О НАС</a>
+        </div>
+      </div>
+      <div class="hero-note">A LITTLE MOMENT OF HAPPINESS</div>
+    </section>
 
-<div class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-      <div class="eyebrow">Твоя атмосфера уюта</div>
-      <h1>Кофе, который создаёт настроение.</h1>
-      <p>Открой для себя особенный вкус кофе, аромат свежей выпечки и атмосферу, в которую хочется возвращаться.</p>
-      <a class="btn" href="#menu">НАШЕ МЕНЮ</a>
+    <section id="about">
+      <div class="container about-grid">
+        <img class="about-image reveal"
+          src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85"
+          alt="Уютный интерьер кофейни" loading="lazy">
+
+        <div class="about-copy reveal">
+          <div class="eyebrow">Our philosophy</div>
+          <h2>Больше, чем <span>просто кофе.</span></h2>
+          <p>
+            NIGHT COFFEE — концепция современной кофейни
+            для тех, кто ценит вкус, атмосферу и красивые моменты.
+          </p>
+          <p>
+            Здесь можно начать утро с любимого напитка,
+            встретиться с друзьями или просто ненадолго
+            остановиться в ритме большого города.
+          </p>
+          <div class="about-label">КАЧЕСТВО • УЮТ • ВДОХНОВЕНИЕ</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Our selection</div>
+          <h2>Выбери свой вкус</h2>
+          <p>Любимые кофейные напитки для каждого момента.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card reveal">
+            <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=85" alt="Капучино" loading="lazy">
+            <div class="menu-card-content">
+              <h3>Капучино</h3>
+              <p>Нежная молочная пенка и насыщенный эспрессо.</p>
+              <span class="price">от 220 ₽</span>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=85" alt="Латте" loading="lazy">
+            <div class="menu-card-content">
+              <h3>Латте</h3>
+              <p>Мягкий вкус кофе с шелковистой текстурой молока.</p>
+              <span class="price">от 240 ₽</span>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85" alt="Американо" loading="lazy">
+            <div class="menu-card-content">
+              <h3>Американо</h3>
+              <p>Классический кофе с выразительным ароматом.</p>
+              <span class="price">от 180 ₽</span>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=85" alt="Раф" loading="lazy">
+            <div class="menu-card-content">
+              <h3>Раф</h3>
+              <p>Нежный сливочный напиток с мягким вкусом.</p>
+              <span class="price">от 270 ₽</span>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85" alt="Айс кофе" loading="lazy">
+            <div class="menu-card-content">
+              <h3>Айс кофе</h3>
+              <p>Освежающий кофейный напиток со льдом.</p>
+              <span class="price">от 250 ₽</span>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85" alt="Свежая выпечка" loading="lazy">
+            <div class="menu-card-content">
+              <h3>Десерты</h3>
+              <p>Сладкое дополнение к любимому напитку.</p>
+              <span class="price">от 190 ₽</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">The atmosphere</div>
+          <h2>Почувствуй атмосферу</h2>
+          <p>Место, куда хочется возвращаться.</p>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=1000&q=85" alt="Интерьер кофейни" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=85" alt="Кофейня" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85" alt="Приготовление кофе" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=85" alt="Кофейные зерна" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=85" alt="Столики в кофейне" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="eyebrow">Take your time</div>
+      <h2>Иногда счастье начинается с чашки кофе.</h2>
+      <p>NIGHT COFFEE — YOUR COZY PLACE</p>
+    </section>
+
+    <section class="contact-section" id="contacts">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Find us</div>
+          <h2>Будем рады видеть тебя</h2>
+          <p>Контактная информация будет добавлена после выбора реального адреса кофейни.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-item reveal">
+            <div class="symbol">⌖</div>
+            <h3>Адрес</h3>
+            <p>Добавим адрес заведения</p>
+          </div>
+
+          <div class="contact-item reveal">
+            <div class="symbol">☎</div>
+            <h3>Телефон</h3>
+            <p>Добавим номер для связи</p>
+          </div>
+
+          <div class="contact-item reveal">
+            <div class="symbol">◷</div>
+            <h3>Время работы</h3>
+            <p>Уточняется для демонстрационного проекта</p>
+          </div>
+        </div>
+
+        <p class="demo-note">
+          NIGHT COFFEE — демонстрационный проект для портфолио.
+          Название, меню, цены и фотографии используются в качестве примера.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="#home" class="logo">NIGHT <span>COFFEE</span></a>
+      <p>© 2026 NIGHT COFFEE. Демонстрационный проект.</p>
     </div>
-  </div>
-</div>
+  </footer>
 
-<section id="about">
-  <div class="container about-grid">
-    <img class="about-image"
-      src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000"
-      alt="Чашка свежего кофе">
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
 
-    <div class="about-text">
-      <div class="eyebrow">Наша история</div>
-      <h2>Больше, чем просто кофейня</h2>
-      <p>NIGHT COFFEE — концепция уютного места для встреч, работы и отдыха. Мы верим, что хороший кофе способен сделать даже обычный день особенным.</p>
-      <p>Каждая чашка готовится с вниманием к деталям и любовью к своему делу.</p>
-    </div>
-  </div>
-</section>
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
 
-<section class="menu-section" id="menu">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Попробуй наши вкусы</div>
-      <h2>Популярное меню</h2>
-    </div>
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
 
-    <div class="menu-grid">
-      <article class="menu-card">
-        <h3>Эспрессо</h3>
-        <p>Насыщенный кофе с ярким ароматом.</p>
-        <div class="price">180 ₽</div>
-      </article>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-      <article class="menu-card">
-        <h3>Капучино</h3>
-        <p>Нежная молочная пенка и двойной эспрессо.</p>
-        <div class="price">250 ₽</div>
-      </article>
-
-      <article class="menu-card">
-        <h3>Латте</h3>
-        <p>Мягкий вкус кофе и молока.</p>
-        <div class="price">270 ₽</div>
-      </article>
-
-      <article class="menu-card">
-        <h3>Американо</h3>
-        <p>Классический кофе на каждый день.</p>
-        <div class="price">200 ₽</div>
-      </article>
-
-      <article class="menu-card">
-        <h3>Раф</h3>
-        <p>Сливочный кофе с нежной текстурой.</p>
-        <div class="price">290 ₽</div>
-      </article>
-
-      <article class="menu-card">
-        <h3>Какао</h3>
-        <p>Тёплый шоколадный напиток.</p>
-        <div class="price">230 ₽</div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Атмосфера NIGHT COFFEE</div>
-      <h2>Наше пространство</h2>
-    </div>
-
-    <div class="gallery-grid">
-      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700" alt="Интерьер кофейни">
-      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700" alt="Уютная кофейня">
-      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700" alt="Свежий кофе">
-    </div>
-  </div>
-</section>
-
-<section class="contact-section" id="contact">
-  <div class="container">
-    <div class="eyebrow">Будем рады встрече</div>
-    <h2>Заглядывай к нам</h2>
-    <p>Адрес: укажите адрес кофейни</p>
-    <p>Телефон: укажите номер телефона</p>
-    <p>Время работы: ежедневно, 08:00–22:00</p>
-    <a class="btn" href="tel:+70000000000">ПОЗВОНИТЬ</a>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  © 2026 NIGHT COFFEE. Демонстрационный проект.
-</footer>
-
-<script>
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('#navigation');
-
-toggle.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', isOpen);
-  toggle.textContent = isOpen ? '✕' : '☰';
-});
-
-nav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.textContent = '☰';
-  });
-});
-</script>
-
+    document.querySelectorAll('.reveal').forEach(element => {
+      observer.observe(element);
+    });
+  </script>
 </body>
 </html>
